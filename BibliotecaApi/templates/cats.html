@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gatos 🐱</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        #contenedor {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        img {
+            width: 200px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Galería de Gatos 🐱</h1>
+    <button onclick="cargarGatos()">Cargar gatos</button>
+
+    <div id="contenedor"></div>
+
+    <script>
+        function cargarGatos() {
+            fetch("/api/cats/")
+                .then(response => response.json())
+                .then(data => {
+                    const contenedor = document.getElementById("contenedor");
+                    contenedor.innerHTML = "";
+
+                    data.forEach(cat => {
+                        const img = document.createElement("img");
+                        img.src = cat.url;
+                        contenedor.appendChild(img);
+                    });
+                });
+        }
+    </script>
+
+</body>
+</html>
